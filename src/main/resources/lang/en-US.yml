@@ -1,0 +1,195 @@
+# tokaDiscordLink English language file (en-US). Keys, arguments and colours match zh-TW.yml.
+cmd:
+  discord:
+    usage: "§7Usage: /discord link [code] | unlink | info | help"
+    usageAdmin: " | status | reload | plan | role | link <player> <Discord user id> | unlink <player> | info <player>"
+help:
+  head: "§6=== §f§l/discord help§r §6page §a${0}§6/§a${1}§6, /discord help <page> ==="
+  discord:
+    - "§6=== §f§l/discord help§r §6==="
+    - "§e/discord help §7- §bShow this help"
+    - "§e/discord info §7- §bShow your link (same as /discord)"
+    - "§e/discord link §7- §bGet a code, then type /link code:CODE in Discord"
+    - "§e/discord link <code> §7- §bEnter the code that /link in Discord gave you"
+    - "§e/discord unlink §7- §bRemove your link"
+    - "§7Permission: §atokaDiscordLink.use §7link, unlink and view your own account (everyone by default)"
+  discordAdmin:
+    - "§e/discord status §7- §bBot connection, channels and links"
+    - "§e/discord link <player> <Discord user id> §7- §bLink a player directly (the player must have joined)"
+    - "§e/discord unlink <player> §7- §bRemove a player's link"
+    - "§e/discord info <player> §7- §bShow the Discord user id linked to a player"
+    - "§e/discord role §7- §bShow the mapping of permission groups to Discord roles"
+    - "§e/discord role set <group> <role id> §7- §bAdd or change a mapping (written to the config)"
+    - "§e/discord role remove <group> §7- §bRemove a mapping"
+    - "§e/discord role all §7- §bList the roles of the Discord server with ids"
+    - "§e/discord role check §7- §bCheck only: list people whose Discord roles differ from their groups"
+    - "§e/discord role sync §7- §bSync all linked players now"
+    - "§e/discord reload §7- §bRead settings and language again; the bot reconnects"
+    - "§e/discord plan status §7- §bPlan integration mode and fields"
+    - "§e/discord plan mode <auto|enable|disable> §7- §bSet the Plan integration mode"
+    - "§e/discord plan fields <all|none|bound> §7- §bChoose the fields sent to Plan"
+    - "§7Permission: §atokaDiscordLink.admin §7for status, reload, plan and linking others (OP by default)"
+bot:
+  notLinked: "Your Discord account is not linked to a game account. Type /discord link in game, then /link in Discord."
+  needAdmin: ">> This command needs OP or admin permission."
+  list: "${0}/${1} players online:\n${2}"
+  noPlayer: "[Command] The target player is not online"
+  usage:
+    c: ">> Usage: c <player> <command>"
+    ser: ">> Enter the command to run: ser clean | kill <player> | test"
+  ranAs: "[Command] Ran ${1} as player ${0}"
+  cleaned: "[Server] Cleanup done!"
+  killed: "[Server] ${0} has been killed"
+  test: "Command test"
+  logged: "§b${0} (§a${1}§b) ran ser §a${2} §bfrom Discord"
+msg:
+  link:
+    usage: "§7Usage: /discord link (get a code) or /discord link <code from Discord>"
+    usageConsole: "§7Usage: /discord link <player> <Discord user id>"
+    alreadyLinked: "§bYou already linked a Discord account. To change it, run §a/discord unlink§b first."
+    code: "§bYour link code: §a${0}§b (valid for §a${1} §bminutes, single use)"
+    codeHint: "§bIn Discord type: §a/link code:${0}§b Do not give the code to anyone."
+    botNotReady: "§eThe Discord bot is not ready."
+    done: "§aLinked: ${0}"
+    already: "§bThese two accounts are already linked."
+  unlink:
+    usageConsole: "§7Usage: /discord unlink <player>"
+    done: "§aUnlinked. Linking again needs a new verification."
+  info:
+    usageConsole: "§7Usage: /discord info <player>"
+    notLinked: "§bNot linked to Discord. Type §a/discord link§b to start."
+    linked: "§bLinked Discord user id: §a${0}"
+  reloaded: "§aSettings and language reloaded; the bot is reconnecting"
+  status:
+    discord: "§bDiscord: §a${0}"
+    msgChannel: "§bChat channel: §a${0}"
+    cmdChannel: "§bCommand result channel: §a${0}"
+    linked: "§bLinked accounts: §a${0}"
+    nickname: "§bNickname management: §a${0}§b; role mappings: §a${1}${2}"
+    permission: "§7Permission link: pending (management currently checks OP only; to be connected once the new groups are decided)"
+ui:
+  role:
+    button: "Role mapping"
+    title: "Role mapping"
+    hint: "§7Game permission group → Discord role, synced from the game to Discord only."
+    back: "Back"
+    add: "Add mapping"
+    edit: "Edit mapping"
+    sync: "Sync now"
+    entry: "${0} → ${1}"
+    group: "Permission group name"
+    groupHint: "For example admin"
+    roleId: "Discord role id"
+    delete: "§cRemove this mapping"
+  status:
+    title: "Discord status"
+    close: "§cClose"
+    link: "Link a player"
+    unlink: "Unlink"
+    player: "Player name"
+    discordId: "Discord user id"
+    confirmTitle: "Confirm unlink"
+    confirmBody: "Unlink ${0}?"
+    "yes": "Unlink"
+    "no": "§cCancel"
+role:
+  checking: "§bChecking §a${0} §blinked accounts (online or not); no role is changed. Differences are listed one per line, followed by the result."
+  checked: "§bCheck done: §a${0} §baccounts, §a${1} §bdifferences; groups unreadable §a${2}§b, members not found in Discord §a${3}§b."
+  difference: "§e${0} §7role §b${1}§7: ${2}"
+  gameOnly: "in the game, not in Discord"
+  discordOnly: "in Discord, not in the game"
+  usage: "§e/discord role [list | all | check | set <group> <role id> | remove <group> | sync]"
+  listHead: "§bRole mappings: §a${0}"
+  line: "§e${0} §7→ §b${1}"
+  unknownRole: "§7(the bot cannot see this role)"
+  unknownRole_btn: "(the bot cannot see this role)"
+  badId: "§cA role id is a string of digits (right-click the role in Discord developer mode to copy it)."
+  set: "§aSet: §e${0} §7→ §b${1}"
+  removed: "§aRemoved the mapping of ${0}."
+  none: "§cThere is no mapping for ${0}."
+  syncing: "§aSyncing §e${0} §alinked accounts (online or not), about §e${1} §aseconds; the result is reported when done."
+  synced: "§aSync done: §e${0} §aaccounts, roles added §e${1}§a, removed §e${2}§a, nicknames updated §e${3}§a; not found in Discord §e${4}§a, groups unreadable §e${5}§a, failed §e${6}§a."
+  saveFailed: "§cWriting the config failed: ${0}"
+err:
+  bindingUnavailable: "§cLinking is not available right now: ${0}"
+  noPermissionStatus: "§cYou do not have permission to view the status."
+  needOpLink: "§cLinking someone else needs OP."
+  needOpUnlink: "§cUnlinking someone else needs OP."
+  needOpInfo: "§cViewing someone else's link needs OP."
+  invalidDiscordId: "§cA Discord user id is a string of digits (right-click the user in Discord developer mode to copy it)."
+  playerNotFound: "§cPlayer '§a${0}§c' not found; they must have joined the server."
+  codeLocked: "§cToo many wrong codes; locked for §a${0} §cseconds."
+  codeWrong: "§cThe code is wrong or has expired."
+  unlinkNone: "§cThere is no link to remove."
+  link:
+    playerHasOther: "§cThis game account is already linked to another Discord account. Run /discord unlink first."
+    discordHasOther: "§cThis Discord account is already linked to another game account. Type /unlink in Discord first."
+    saveFailed: "§cSaving the link failed; not linked."
+log:
+  roleMissing: "§eRole sync: role §a${0}§e was not found on the Discord server (mapped group: ${1})"
+  roleAbove: "§eRole sync: the bot's role must be above '§a${0}§e' to change it (mapped group: ${1})"
+  roleFailed: "§eChanging role '§a${0}§e' failed: ${1} (the bot needs Manage Roles)"
+  roleAdded: "§bAdded role §a${0}§b to §a${1}"
+  roleRemoved: "§bRemoved role §a${0}§b from §a${1}"
+  deleteFailed: "§eDeleting the original Discord message failed: §a${0}§e (the bot needs Manage Messages)"
+  deleteNotReady: "§eDiscord is not connected or the channel was not found; the message was not deleted"
+  linksLoaded: "§bLoaded §a${0} §blinks"
+  storageCopied: "§aLinks copied from links to storage/sqlite; the old links folder is kept"
+  storageCopyFailed: "§eCannot copy links to storage/sqlite; still using the old links folder: ${0}"
+  storageOpenFailed: "§cThe links cannot be opened; Discord linking is disabled and the data was not changed"
+  linksCloseFailed: "§eAn error occurred while closing the link data: ${0}"
+  disabled: "§eDiscord linking disabled: ${0}"
+  connected: "§bDiscord connected: §a${0}"
+  notReady: "§eDiscord not ready: ${0}${1}"
+  noChannelForCommands: "§eNo chat channel; /link and /unlink were not registered"
+  registerFailed: "§eRegistering the /link command failed: ${0}"
+  channelNotFound: "§eChannel not found (${0}); the bot is not on that server or cannot see it."
+  linkedByAdmin: "§b${0} linked §a${1} §bto Discord §a${2}"
+  unlinkedByAdmin: "§b${0} unlinked §a${1}"
+status:
+  ready: "ready"
+  connecting: "connecting"
+  disabled: "disabled (${0})"
+  notReady: "not ready (${0})"
+  channelMissing: "(not set or not found)"
+  rolesEmpty: "(empty; no role is changed)"
+  failure: "${0}: ${1}"
+  intentHint: " (turn on Message Content Intent on the Bot page of the Discord Developer Portal)"
+  reason:
+    storage: "link data cannot be opened: ${0}"
+    onePlugin: "the old 'one' plugin is still running; remove it first"
+    noToken: "token in config.yml is not set"
+    noMsgChannel: "msg-channel-id in config.yml is not set"
+discord:
+  cmd:
+    link:
+      desc: "Link your Discord account to a game account"
+      code: "The code from the game; leave empty to get a code to type in game"
+    unlink:
+      desc: "Remove the link between your Discord and game accounts"
+  unlinked: "Unlinked. Linking again needs a new verification."
+  notLinked: "You are not linked to any game account."
+  alreadyLinked: "You are already linked to: ${0}. Use /unlink first to change it."
+  codeIssued:
+    - "Your link code: **${0}** (valid for ${1} minutes, single use)."
+    - "In game type: /discord link ${0}"
+    - "Do not give the code to anyone."
+  locked: "Too many wrong codes; locked for ${0} seconds."
+  wrongCode: "The code is wrong or has expired."
+  linked: "Linked: ${0}"
+  already: "These two accounts are already linked."
+  playerHasOther: "This game account is already linked to another Discord account. Run /discord unlink in game first."
+  discordHasOther: "This Discord account is already linked to another game account. Use /unlink first."
+  saveFailed: "Saving the link failed; not linked."
+  unknownCommand: "`%name` unknown command: %msg"
+plan:
+  missing: '§ePlan was requested but is not ready; §a/${0} plan mode auto§e detects it automatically'
+  detected: '§bPlan detected, mode §a${0}§b; §a/${1} plan status§b shows the settings'
+  configureFailed: '§ePlan setup not completed: §a${0}'
+  noPermission: '§cYou do not have permission to manage the Plan display.'
+  configured: '§aPlan settings saved; /${0} plan status to view.'
+  usage: '§e/${0} plan status | mode <auto|enable|disable> | fields <all|none|fields...>'
+  bound: 'Discord linked'
+  ready: '§bPlan link information enabled'
+  unsupported: '§ePlan has no DataExtension Builder API; link information skipped'
+  unavailable: '§ePlan link information unavailable: §a${0}'
