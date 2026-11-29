@@ -112,7 +112,10 @@ public final class Main extends PluginBase implements Listener {
                 new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"unlink"}), CommandParameter.newType("player", true, CommandParamType.TARGET)},
                 new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"plan"}), CommandParameter.newEnum("plan_action", new String[]{"status"})},
                 new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"plan"}), CommandParameter.newEnum("plan_action", new String[]{"mode"}), CommandParameter.newEnum("mode", new String[]{"auto", "enable", "disable"})},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"plan"}), CommandParameter.newEnum("plan_action", new String[]{"fields"}), CommandParameter.newType("fields", true, CommandParamType.RAWTEXT)});
+                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"plan"}), CommandParameter.newEnum("plan_action", new String[]{"fields"}), CommandParameter.newType("fields", true, CommandParamType.RAWTEXT)},
+                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"role"}), CommandParameter.newEnum("role_action", true, new String[]{"all", "check", "sync"})},
+                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"role"}), CommandParameter.newEnum("role_set", new String[]{"set"}), CommandParameter.newType("group", CommandParamType.STRING), CommandParameter.newType("discord_role_id", CommandParamType.STRING)},
+                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"role"}), CommandParameter.newEnum("role_remove", new String[]{"remove"}), CommandParameter.newType("group", CommandParamType.STRING)});
         this.messages = new Messages(this.getClass().getClassLoader(), this.getDataFolder().toPath(),
                 this.getConfig().getString("language", "zh-TW"), line -> this.getLogger().warning(line));
 
