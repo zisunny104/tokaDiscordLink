@@ -4,7 +4,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>dev.toka</groupId>
   <artifactId>tokaDiscordLink</artifactId>
-  <version>0.3.23</version>
+  <version>0.3.24</version>
 
   <properties>
     <maven.compiler.release>21</maven.compiler.release>
@@ -35,7 +35,7 @@
     <dependency>
       <groupId>dev.toka</groupId>
       <artifactId>tokaStorage</artifactId>
-      <version>0.1.4</version>
+      <version>0.1.5</version>
     </dependency>
     <dependency>
       <groupId>dev.toka</groupId>
