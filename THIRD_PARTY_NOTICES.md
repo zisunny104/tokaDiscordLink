@@ -1,6 +1,6 @@
 # 第三方軟體
 
-本專案的原始碼以 GNU GPL 3.0 授權。打包出來的 jar 包含下列套件（部分已重新命名套件路徑以避免與其他插件衝突），各依其授權。授權名稱取自各套件 POM 的 `licenses` 欄位；完整條款請見各套件的專案頁。
+本專案整體採用 [GPL-3.0-only](LICENSE)。早期版本的 MIT 授權及著作權聲明見 [LICENSE-MIT](LICENSE-MIT)。打包出來的 jar 包含下列套件（部分已重新命名套件路徑以避免與其他插件衝突），各依其授權。授權名稱取自各套件 POM 的 `licenses` 欄位；完整條款請見各套件的專案頁。
 
 | 套件 | 授權 |
 |---|---|
@@ -19,8 +19,8 @@
 | [JetBrains Annotations](https://github.com/JetBrains/java-annotations) | Apache License 2.0 |
 | [Error Prone Annotations](https://github.com/google/error-prone) | Apache License 2.0 |
 | [JSR 305](https://code.google.com/archive/p/jsr-305/) | Apache License 2.0 |
-| [tokaStorage](https://github.com/zisunny104/tokaStorage) | GNU GPL 3.0 |
-| [tokaI18n](https://github.com/zisunny104/tokaI18n) | GNU GPL 3.0 |
+| [tokaStorage](https://github.com/zisunny104/tokaStorage) | GPL-3.0-only |
+| [tokaI18n](https://github.com/zisunny104/tokaI18n) | GPL-3.0-only |
 | [Trove4j](https://bitbucket.org/trove4j/trove)（`net.sf.trove4j:core`，JDA 相依） | **GNU LGPL 2.1** |
 
 ## 關於 LGPL 套件（Trove4j）
