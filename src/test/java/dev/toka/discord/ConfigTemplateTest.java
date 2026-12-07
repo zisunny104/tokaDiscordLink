@@ -64,7 +64,7 @@ public class ConfigTemplateTest {
         assertEquals("op", ((Map<?, ?>) permissions.get("tokaDiscordLink.admin")).get("default"));
         // every player may link their own account
         assertEquals(true, ((Map<?, ?>) permissions.get("tokaDiscordLink.use")).get("default"));
-        // the plugin does not need zero or any other plugin
+        // the plugin does not need any other plugin
         assertFalse(plugin.containsKey("depend"));
     }
 }
