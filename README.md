@@ -8,7 +8,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 - **帳號綁定**：玩家與 Discord 帳號一對一綁定，用一次性代碼確認，代碼預設 10 分鐘有效，連續輸入錯誤會暫時鎖定。
 - **暱稱同步**：綁定後，Discord 暱稱會改成遊戲名稱，之後定期更新。
 - **身分組同步**：遊戲裡的權限群組可對應到 Discord 身分組，單向從遊戲同步到 Discord（見下方「身分組對照」）。
-- **Discord 是邀請，不是必要條件**：綁定只用來同步暱稱與身分組、串接聊天；是否要求綁定才能進服，由 tokaAnchor 的登入限制決定，不在本插件。
+- **綁定非必要**：綁定只用來同步暱稱與身分組、串接聊天；是否要求綁定才能進服，由 tokaAnchor 的登入限制決定，不在本插件。
 - **供其他插件使用**：聊天頻道的訊息與指令會轉成事件；一般訊息也可透過不暴露事件類別的 callback 串接，避免不同插件 classloader 的事件型別衝突。其他插件也能透過 API 把訊息送到 Discord。本插件本身不轉送遊戲聊天。
 
 ## 玩家指令
@@ -17,7 +17,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 | --- | --- |
 | `/discord` 或 `/discord info` | 查看自己的綁定 |
 | `/discord link` | 產生綁定代碼，到 Discord 輸入 `/link code:代碼` 完成綁定 |
-| `/discord link <代碼>` | 例：`/discord link 123456`，輸入 Discord 的 `/link` 給你的代碼 |
+| `/discord link <代碼>` | 例：`/discord link 123456`，代碼由 Discord 的 `/link` 取得 |
 | `/discord unlink` | 解除自己的綁定 |
 | `/discord help` | 顯示說明 |
 
@@ -99,17 +99,39 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 - **暱稱沒有變？** 檢查機器人是否有「管理暱稱」權限，且角色比對方高。
 - **綁定代碼無效？** 代碼只能用一次且會過期，連續錯誤會暫時鎖定。
 
-### Plan 選用整合
+### Plan 整合
 
-預設自動接入 Plan，提供 `bound`（玩家是否綁定 Discord）的布林狀態，不公開 Discord ID、名稱、群組、權杖或驗證碼。資料來自成功儲存後發布的 immutable 綁定存在快照，Provider 不取得儲存鎖、不讀磁碟/玩家/Discord 網路。機器人未啟動仍可展示已有的本機綁定。
+只提供 `bound`（是否已綁定 Discord），不含 Discord ID、名稱、群組、令牌或代碼。機器人未啟動時仍可顯示已保存的綁定。
 
-使用官方 Plan API（provided）。Plan 缺少/停用/能力不足自動略過；支援啟用停用及插件卸載。Plan 模式與欄位可用下列管理指令即時套用，欄位走 tokaI18n `plan`。Plan 網頁權限與歷史資料由 Plan 管理；停用整合不會刪除已保存的狀態。
+模式 `plan.mode`：`auto`（預設，偵測到可用的 Plan 即啟用）、`enable`（未就緒時提示）、`disable`（不提供資料）。欄位 `plan.fields`：`all`（預設）、`none` 或指定欄位。
 
+管理指令：`/discord plan status`、`/discord plan mode <auto|enable|disable>`、`/discord plan fields <all|none|欄位...>`，變更即時套用並寫回設定。API（主執行緒）：`planStatusJson()`、`configurePlan(String mode, String[] fields)`，null 表示沿用。
 
-### Plan 模式與管理指令
+停用欄位或修改欄位文字不會刪除 Plan 已保存的資料；資料保留與閱覽權限由 Plan 管理。
 
-預設 `plan.mode: auto`、`plan.fields: all`。`auto` 偵測到可用 Plan 就啟用；`enable` 未就緒時提示；`disable` 一定不發布。all 僅包含本插件核准的摘要欄位，沒有憑證、Discord ID 或私人座標。
+## 依賴
 
-管理員可用 `/discord plan status`、`/discord plan mode <auto|enable|disable>`、`/discord plan fields <all|none|欄位...>`；變更保存設定且即時套用，保留其他設定及註解。舊 `plan.enabled`／逐項布林仍相容，明確設定的新 mode／fields 優先。
+### 必要
 
-API（主執行緒）：`planStatusJson()`、`configurePlan(String mode, String[] fields)`；null 表示該項沿用。
+| 項目 | 用途 |
+| --- | --- |
+| Nukkit | 伺服器核心 |
+
+### 選用
+
+| 項目 | 用途 |
+| --- | --- |
+| tokaAnchor | 在 Discord 執行管理指令 |
+| Plan | 統計展示 |
+
+jar 內已包含，不需另外安裝：tokaStorage（GPL-3.0）、tokaI18n（GPL-3.0）、Gson（Apache-2.0）、SnakeYAML（Apache-2.0）、SQLite JDBC（Apache-2.0）、SLF4J（MIT）。
+
+另外包含 JDA 等套件，清單見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+Java 版本見 `pom.xml`。建置：`build.ps1`。
+
+## 授權
+
+以 [GNU General Public License v3.0](LICENSE) 授權。
+
+Copyright © zisunny104 與貢獻者。
