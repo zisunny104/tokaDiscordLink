@@ -58,7 +58,9 @@ public class ConfigTemplateTest {
         assertEquals("tokaDiscordLink", plugin.get("name"));
         assertEquals("dev.toka.discord.Main", plugin.get("main"));
         assertEquals("POSTWORLD", plugin.get("load"));
-        assertTrue(((Map<?, ?>) plugin.get("commands")).containsKey("discord"));
+        // the command is registered in code, its texts are in the language file
+        assertFalse(plugin.containsKey("commands"));
+        assertTrue(((Map<?, ?>) load("lang/zh-TW.yml").get("registration")).containsKey("discord"));
         Map<?, ?> permissions = (Map<?, ?>) plugin.get("permissions");
         assertTrue(permissions.containsKey("tokaDiscordLink.admin"));
         assertEquals("op", ((Map<?, ?>) permissions.get("tokaDiscordLink.admin")).get("default"));

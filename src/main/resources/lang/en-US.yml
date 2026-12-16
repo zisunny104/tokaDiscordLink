@@ -193,3 +193,7 @@ plan:
   ready: '§bPlan link information enabled'
   unsupported: '§ePlan has no DataExtension Builder API; link information skipped'
   unavailable: '§ePlan link information unavailable: §a${0}'
+registration:
+  discord:
+    description: "Discord account linking and status"
+    usage: "/discord [link [code] | unlink | info | status | reload | plan | help]"

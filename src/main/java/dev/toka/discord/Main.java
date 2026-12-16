@@ -102,22 +102,22 @@ public final class Main extends PluginBase implements Listener {
         this.ui = new Ui();
         instance = this;
         this.saveDefaultConfig();
+        messages = new Messages(this.getClass().getClassLoader(), this.getDataFolder().toPath(), this.getConfig().getString("language", "zh-TW"), line -> this.getLogger().warning(line));
+        registerCommand("discord", "tokaDiscordLink.use", messages.text("registration.discord.description"), messages.text("registration.discord.usage"));
         suggest("discord",
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"help"}), CommandParameter.newType("page", true, CommandParamType.INT)},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"reload"})},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"info"}), CommandParameter.newType("player", true, CommandParamType.TARGET)},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"status"})},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"link"}), CommandParameter.newType("code", true, CommandParamType.STRING)},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"link"}), CommandParameter.newType("player", CommandParamType.TARGET), CommandParameter.newType("discord_user_id", CommandParamType.STRING)},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"unlink"}), CommandParameter.newType("player", true, CommandParamType.TARGET)},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"plan"}), CommandParameter.newEnum("plan_action", new String[]{"status"})},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"plan"}), CommandParameter.newEnum("plan_action", new String[]{"mode"}), CommandParameter.newEnum("mode", new String[]{"auto", "enable", "disable"})},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"plan"}), CommandParameter.newEnum("plan_action", new String[]{"fields"}), CommandParameter.newType("fields", true, CommandParamType.RAWTEXT)},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"role"}), CommandParameter.newEnum("role_action", true, new String[]{"all", "check", "sync"})},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"role"}), CommandParameter.newEnum("role_set", new String[]{"set"}), CommandParameter.newType("group", CommandParamType.STRING), CommandParameter.newType("discord_role_id", CommandParamType.STRING)},
-                new CommandParameter[]{CommandParameter.newEnum("action", new String[]{"role"}), CommandParameter.newEnum("role_remove", new String[]{"remove"}), CommandParameter.newType("group", CommandParamType.STRING)});
-        this.messages = new Messages(this.getClass().getClassLoader(), this.getDataFolder().toPath(),
-                this.getConfig().getString("language", "zh-TW"), line -> this.getLogger().warning(line));
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"help"})), CommandParameter.newType("page", true, CommandParamType.INT)},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"reload"}))},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"info"})), CommandParameter.newType("player", true, CommandParamType.TARGET)},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"status"}))},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"link"})), CommandParameter.newType("code", true, CommandParamType.STRING)},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"link"})), CommandParameter.newType("player", CommandParamType.TARGET), CommandParameter.newType("discord_user_id", CommandParamType.STRING)},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"unlink"})), CommandParameter.newType("player", true, CommandParamType.TARGET)},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"plan"})), CommandParameter.newEnum("plan_action", unique(new String[]{"status"}))},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"plan"})), CommandParameter.newEnum("plan_action", unique(new String[]{"mode"})), CommandParameter.newEnum("mode", unique(new String[]{"auto", "enable", "disable"}))},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"plan"})), CommandParameter.newEnum("plan_action", unique(new String[]{"fields"})), CommandParameter.newType("fields", true, CommandParamType.RAWTEXT)},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"role"})), CommandParameter.newEnum("role_action", true, unique(new String[]{"all", "check", "sync"}))},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"role"})), CommandParameter.newEnum("role_set", unique(new String[]{"set"})), CommandParameter.newType("group", CommandParamType.STRING), CommandParameter.newType("discord_role_id", CommandParamType.STRING)},
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"role"})), CommandParameter.newEnum("role_remove", unique(new String[]{"remove"})), CommandParameter.newType("group", CommandParamType.STRING)});
 
         try {
             Backend backend = Backend.valueOf(this.getConfig().getString("storage.backend", "sqlite").toUpperCase(Locale.ROOT));
@@ -734,4 +734,20 @@ public final class Main extends PluginBase implements Listener {
     @EventHandler public void planEnable(cn.nukkit.event.plugin.PluginEnableEvent e){if("Plan".equals(e.getPlugin().getName()))refreshPlan();}
     @EventHandler public void planDisable(cn.nukkit.event.plugin.PluginDisableEvent e){if("Plan".equals(e.getPlugin().getName()))closePlan();}    public String planStatusJson(){return planControl.statusJson();}
     public boolean configurePlan(String mode,String[] fields){return planControl.configure(mode,fields);}
+
+    /** Commands are registered here, not in plugin.yml, so that their texts come from the language files. */
+    private void registerCommand(String name, String permission, String description, String usage, String... aliases) {
+        if (getCommand(name) != null) return;
+        var command = new cn.nukkit.command.PluginCommand<>(name, this);
+        command.setDescription(description);
+        command.setUsage(usage);
+        if (permission != null) command.setPermission(permission);
+        if (aliases.length > 0) command.setAliases(aliases);
+        getServer().getCommandMap().register(getDescription().getName(), command);
+    }
+
+    /** The client merges enums by name, so the name is made from the values. */
+    private static cn.nukkit.command.data.CommandEnum unique(String... values) {
+        return new cn.nukkit.command.data.CommandEnum("toka_" + String.join("_", values), values);
+    }
 }

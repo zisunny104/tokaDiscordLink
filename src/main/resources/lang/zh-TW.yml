@@ -292,3 +292,7 @@ plan:
   ready: '§bPlan 綁定資訊整合已啟用'
   unsupported: '§ePlan 缺少 DataExtension Builder API，略過綁定資訊整合'
   unavailable: '§ePlan 綁定資訊暫時不可用：§a${0}'
+registration:
+  discord:
+    description: "Discord 帳號綁定與狀態"
+    usage: "/discord [link [代碼] | unlink | info | status | reload | plan | help]"
