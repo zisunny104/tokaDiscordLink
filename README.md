@@ -28,6 +28,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 | 指令 | 用法 | 說明 | 權限 |
 | --- | --- | --- | --- |
 | `/discord status` | `/discord status` | 查看機器人連線、頻道、綁定與身分組對照狀態；玩家執行時開啟管理視窗（綁定、解除綁定、身分組對照） | `tokaDiscordLink.admin` |
+| `/discord reload` | `/discord reload` | 重讀設定與語言，機器人重新連線 | `tokaDiscordLink.admin` |
 | `/discord role` | `/discord role [list｜all｜set <權限組> <身分組ID>｜remove <權限組>｜sync]` | 見下方「身分組對照」 | `tokaDiscordLink.admin` |
 | `/discord link` | `/discord link <玩家> <Discord使用者ID>` | 替已進過伺服器的玩家綁定 | `tokaDiscordLink.admin` |
 | `/discord unlink` | `/discord unlink <玩家>` | 解除玩家的綁定 | `tokaDiscordLink.admin` |
