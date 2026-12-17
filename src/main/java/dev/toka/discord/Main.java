@@ -508,8 +508,9 @@ public final class Main extends PluginBase implements Listener {
             } else if (id == 1) {
                 this.roleEditWindow(admin, "", "");
             } else if (id == 2) {
+                int accounts = this.sync.accounts();
                 this.sync.syncAll();
-                admin.sendMessage(this.messages.text("role.syncing"));
+                admin.sendMessage(this.messages.text("role.syncing", accounts, Math.max(1, accounts / 2)));
             } else if (id - 3 < groups.size()) {
                 this.roleEditWindow(admin, groups.get(id - 3), mapped.get(groups.get(id - 3)));
             }
