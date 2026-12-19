@@ -114,6 +114,8 @@ msg:
 # ---------------------------------------------------------------- 管理視窗（/discord status）
 ui:
   role:
+    previous: "上一頁"
+    next: "下一頁"
     button: "身分組對照"
     title: "身分組對照"
     hint: "§7遊戲權限組 → Discord 身分組，只從遊戲同步到 Discord。"

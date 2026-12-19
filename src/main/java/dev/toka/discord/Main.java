@@ -103,7 +103,7 @@ public final class Main extends PluginBase implements Listener {
         instance = this;
         this.saveDefaultConfig();
         messages = new Messages(this.getClass().getClassLoader(), this.getDataFolder().toPath(), this.getConfig().getString("language", "zh-TW"), line -> this.getLogger().warning(line));
-        registerCommand("discord", "tokaDiscordLink.use", messages.text("registration.discord.description"), messages.text("registration.discord.usage"));
+        registerCommand("discord", "tokaDiscordLink.use;tokaDiscordLink.admin", messages.text("registration.discord.description"), messages.text("registration.discord.usage"));
         suggest("discord",
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"help"})), CommandParameter.newType("page", true, CommandParamType.INT)},
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"reload"}))},
@@ -265,6 +265,7 @@ public final class Main extends PluginBase implements Listener {
         if(planControl!=null&&planControl.command(sender,args,PERMISSION_ADMIN))return true;
         String sub = args.length == 0 ? "info" : args[0].toLowerCase(Locale.ROOT);
         boolean admin = sender.hasPermission(PERMISSION_ADMIN) || !(sender instanceof Player);
+        if (!admin && !sender.hasPermission(PERMISSION_USE)) { sender.sendMessage(this.messages.text("err.noPermissionStatus")); return true; }
         if (sub.equals("reload")) {
             if (admin) {
                 this.reload(sender);
@@ -367,24 +368,30 @@ public final class Main extends PluginBase implements Listener {
     }
 
     /** The status as a window; the buttons run the same link and unlink code as the commands. */
-    private void statusWindow(Player admin) {
-        var window = new cn.nukkit.form.window.FormWindowSimple(this.messages.text("ui.status.title"), String.join("\n", this.statusLines()));
-        window.addButton(Ui.button(this.messages.text("ui.status.link"), "textures/ui/color_plus"));
-        window.addButton(Ui.button(this.messages.text("ui.status.unlink"), "textures/ui/cancel"));
-        window.addButton(Ui.button(this.messages.text("ui.role.button"), "textures/ui/dressing_room_customization"));
-        window.addButton(new cn.nukkit.form.element.ElementButton(this.messages.text("ui.status.close")));
-        this.ui.show(admin, window, answer -> {
-            int id = ((cn.nukkit.form.response.FormResponseSimple) answer).getClickedButtonId();
-            if (id == 2 && this.sync != null) {
-                this.roleWindow(admin);
-            } else if (id == 0 && this.links != null) {
-                this.linkWindow(admin);
-            } else if (id == 1 && this.links != null) {
-                this.unlinkWindow(admin);
-            }
-        });
+    private boolean requireAdmin(Player player) {
+        if (player.hasPermission(PERMISSION_ADMIN)) return true;
+        player.sendMessage(this.messages.text("err.noPermissionStatus"));
+        return false;
     }
 
+    private void statusWindow(Player admin) {
+        if (!requireAdmin(admin)) return;
+        var window = new cn.nukkit.form.window.FormWindowSimple(this.messages.text("ui.status.title"), String.join("\n", this.statusLines()));
+        java.util.List<Runnable> actions = new java.util.ArrayList<>();
+        if (this.links != null) {
+            window.addButton(Ui.button(this.messages.text("ui.status.link"), "textures/ui/color_plus")); actions.add(() -> linkWindow(admin));
+            window.addButton(Ui.button(this.messages.text("ui.status.unlink"), "textures/ui/cancel")); actions.add(() -> unlinkWindow(admin));
+        }
+        if (this.sync != null) {
+            window.addButton(Ui.button(this.messages.text("ui.role.button"), "textures/ui/dressing_room_customization")); actions.add(() -> roleWindow(admin));
+        }
+        window.addButton(new cn.nukkit.form.element.ElementButton(this.messages.text("ui.status.close"))); actions.add(() -> {});
+        this.ui.show(admin, window, answer -> {
+            if (!requireAdmin(admin)) return;
+            int id = ((cn.nukkit.form.response.FormResponseSimple) answer).getClickedButtonId();
+            if (id >= 0 && id < actions.size()) actions.get(id).run();
+        });
+    }
     // ------------------------------------------------------------------ group -> Discord role mapping
 
     /** Writes the mapping back into config.yml, keeping every comment: only the lines of the {@code roles:} block are replaced. */
@@ -488,36 +495,36 @@ public final class Main extends PluginBase implements Listener {
         return this.messages.text("role.removed", group);
     }
 
-    private void roleWindow(Player admin) {
+    private void roleWindow(Player admin) { roleWindow(admin, 0); }
+
+    private void roleWindow(Player admin, int page) {
+        if (!requireAdmin(admin)) return;
+        if (this.sync == null) { statusWindow(admin); return; }
         var mapped = this.sync.roles();
-        var window = new cn.nukkit.form.window.FormWindowSimple(this.messages.text("ui.role.title"), this.messages.text("ui.role.hint"));
-        window.addButton(new cn.nukkit.form.element.ElementButton(this.messages.text("ui.role.back")));
-        window.addButton(Ui.button(this.messages.text("ui.role.add"), "textures/ui/color_plus"));
-        window.addButton(Ui.button(this.messages.text("ui.role.sync"), "textures/ui/refresh"));
-        java.util.List<String> groups = new java.util.ArrayList<>(mapped.keySet());
-        for (String group : groups) {
+        java.util.List<String> all = mapped.keySet().stream().sorted().toList();
+        int pages = Math.max(1, (all.size() + 7) / 8), current = Math.max(0, Math.min(page, pages - 1));
+        var window = new cn.nukkit.form.window.FormWindowSimple(this.messages.text("ui.role.title") + " (" + (current + 1) + "/" + pages + ")", this.messages.text("ui.role.hint"));
+        java.util.List<Runnable> actions = new java.util.ArrayList<>();
+        window.addButton(new cn.nukkit.form.element.ElementButton(this.messages.text("ui.role.back"))); actions.add(() -> statusWindow(admin));
+        window.addButton(Ui.button(this.messages.text("ui.role.add"), "textures/ui/color_plus")); actions.add(() -> roleEditWindow(admin, "", ""));
+        window.addButton(Ui.button(this.messages.text("ui.role.sync"), "textures/ui/refresh")); actions.add(() -> {
+            int accounts = this.sync.accounts(); this.sync.syncAll();
+            admin.sendMessage(this.messages.text("role.syncing", accounts, Math.max(1, accounts / 2)));
+        });
+        for (String group : all.subList(current * 8, Math.min(all.size(), (current + 1) * 8))) {
             window.addButton(new cn.nukkit.form.element.ElementButton(this.messages.text("ui.role.entry", group, this.roleLabel(mapped.get(group), "role.unknownRole_btn"))));
+            actions.add(() -> roleEditWindow(admin, group, mapped.get(group)));
         }
+        if (current > 0) { window.addButton(Ui.button(this.messages.text("ui.role.previous"), "textures/ui/arrow_left")); actions.add(() -> roleWindow(admin, current - 1)); }
+        if (current + 1 < pages) { window.addButton(Ui.button(this.messages.text("ui.role.next"), "textures/ui/arrow_right")); actions.add(() -> roleWindow(admin, current + 1)); }
         this.ui.show(admin, window, answer -> {
+            if (!requireAdmin(admin)) return;
             int id = ((cn.nukkit.form.response.FormResponseSimple) answer).getClickedButtonId();
-            if (!admin.hasPermission(PERMISSION_ADMIN)) {
-                return;
-            }
-            if (id == 0) {
-                this.statusWindow(admin);
-            } else if (id == 1) {
-                this.roleEditWindow(admin, "", "");
-            } else if (id == 2) {
-                int accounts = this.sync.accounts();
-                this.sync.syncAll();
-                admin.sendMessage(this.messages.text("role.syncing", accounts, Math.max(1, accounts / 2)));
-            } else if (id - 3 < groups.size()) {
-                this.roleEditWindow(admin, groups.get(id - 3), mapped.get(groups.get(id - 3)));
-            }
+            if (id >= 0 && id < actions.size()) actions.get(id).run();
         });
     }
-
     private void roleEditWindow(Player admin, String group, String role) {
+        if (!requireAdmin(admin)) return;
         boolean adding = group.isEmpty();
         var window = new cn.nukkit.form.window.FormWindowCustom(this.messages.text(adding ? "ui.role.add" : "ui.role.edit"));
         window.addElement(new cn.nukkit.form.element.ElementInput(this.messages.text("ui.role.group"), this.messages.text("ui.role.groupHint"), group));
@@ -526,6 +533,7 @@ public final class Main extends PluginBase implements Listener {
             window.addElement(new cn.nukkit.form.element.ElementToggle(this.messages.text("ui.role.delete"), false));
         }
         this.ui.show(admin, window, answer -> {
+            if (!requireAdmin(admin)) return;
             var response = (cn.nukkit.form.response.FormResponseCustom) answer;
             if (!admin.hasPermission(PERMISSION_ADMIN)) {
                 return;
@@ -546,10 +554,12 @@ public final class Main extends PluginBase implements Listener {
     }
 
     private void linkWindow(Player admin) {
+        if (!requireAdmin(admin)) return;
         var window = new cn.nukkit.form.window.FormWindowCustom(this.messages.text("ui.status.link"));
         window.addElement(new cn.nukkit.form.element.ElementInput(this.messages.text("ui.status.player"), "", ""));
         window.addElement(new cn.nukkit.form.element.ElementInput(this.messages.text("ui.status.discordId"), "", ""));
         this.ui.show(admin, window, answer -> {
+            if (!requireAdmin(admin)) return;
             var response = (cn.nukkit.form.response.FormResponseCustom) answer;
             if (admin.hasPermission(PERMISSION_ADMIN)) {
                 this.link(admin, new String[]{"link", response.getInputResponse(0).trim(), response.getInputResponse(1).trim()}, true);
@@ -558,9 +568,11 @@ public final class Main extends PluginBase implements Listener {
     }
 
     private void unlinkWindow(Player admin) {
+        if (!requireAdmin(admin)) return;
         var window = new cn.nukkit.form.window.FormWindowCustom(this.messages.text("ui.status.unlink"));
         window.addElement(new cn.nukkit.form.element.ElementInput(this.messages.text("ui.status.player"), "", ""));
         this.ui.show(admin, window, answer -> {
+            if (!requireAdmin(admin)) return;
             String name = ((cn.nukkit.form.response.FormResponseCustom) answer).getInputResponse(0).trim();
             if (name.isEmpty()) {
                 return;
@@ -568,6 +580,7 @@ public final class Main extends PluginBase implements Listener {
             var confirm = new cn.nukkit.form.window.FormWindowModal(this.messages.text("ui.status.confirmTitle"),
                     this.messages.text("ui.status.confirmBody", name), this.messages.text("ui.status.yes"), this.messages.text("ui.status.no"));
             this.ui.show(admin, confirm, reply -> {
+                if (!requireAdmin(admin)) return;
                 if (((cn.nukkit.form.response.FormResponseModal) reply).getClickedButtonId() == 0 && admin.hasPermission(PERMISSION_ADMIN)) {
                     this.unlink(admin, new String[]{"unlink", name}, true);
                 }

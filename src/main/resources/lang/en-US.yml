@@ -69,6 +69,8 @@ msg:
     permission: "§7Permission link: pending (management currently checks OP only; to be connected once the new groups are decided)"
 ui:
   role:
+    previous: "Previous page"
+    next: "Next page"
     button: "Role mapping"
     title: "Role mapping"
     hint: "§7Game permission group → Discord role, synced from the game to Discord only."
