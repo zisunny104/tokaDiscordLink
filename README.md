@@ -36,13 +36,15 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 | `/discord unlink` | `/discord unlink <玩家>` | 解除玩家的綁定 | `tokaDiscordLink.admin` |
 | `/discord info` | `/discord info <玩家>` | 查看玩家綁定的 Discord 使用者 ID | `tokaDiscordLink.admin` |
 
-`tokaDiscordLink.use` 預設所有人，可綁定自己的帳號；`tokaDiscordLink.admin` 預設 OP。主控台也可執行管理指令。
+`tokaDiscordLink.use` 預設所有人，可綁定自己的帳號；`tokaDiscordLink.admin` 預設 OP，可獨立開啟管理入口。主控台也可執行管理指令。視窗開啟與回應都會重新檢查管理權限。
+
+`/discord status` 只顯示目前可用的操作；尚未提供綁定或身分組功能時，不顯示對應操作。身分組對照每頁 8 筆，依群組名稱排序。
 
 初次設定：到 Discord Developer Portal 建立機器人並開啟 Message Content Intent，取得令牌，填入 `token` 與 `msg-channel-id` 後重新啟動。令牌等同密碼，請勿公開。暱稱同步需要機器人有「管理暱稱」權限，且角色高於對方；伺服器擁有者的暱稱無法更改。
 
 ## 設定 config.yml
 
-變更後需重新啟動。
+設定與語言變更可用 `/discord reload` 重新讀取，機器人會重新連線；替換 JAR 後需重新啟動伺服器。
 
 | key | 預設 | 說明 |
 | --- | --- | --- |
