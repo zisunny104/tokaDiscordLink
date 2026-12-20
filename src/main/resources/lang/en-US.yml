@@ -114,7 +114,7 @@ role:
   saveFailed: "§cWriting the config failed: ${0}"
 err:
   bindingUnavailable: "§cLinking is not available right now: ${0}"
-  noPermissionStatus: "§cYou do not have permission to view the status."
+  noPermissionStatus: "§cYou do not have permission to use this feature."
   needOpLink: "§cLinking someone else needs OP."
   needOpUnlink: "§cUnlinking someone else needs OP."
   needOpInfo: "§cViewing someone else's link needs OP."
@@ -199,3 +199,16 @@ registration:
   discord:
     description: "Discord account linking and status"
     usage: "/discord [link [code] | unlink | info | status | reload | plan | help]"
+
+playerMenu:
+  title: "Discord account"
+  issue: "Get a linking code in chat"
+  enter: "Enter linking code"
+  code: "Code provided by Discord"
+  unlink: "Unlink account"
+  confirm: "Unlink Discord account ${0}?"
+  guide: "Linking guide"
+  instructions: "Get a code here and enter it with /link in Discord, or get a code in Discord and enter it here. Codes expire; do not share them with other people."
+  admin: "Discord administration"
+  back: "Back"
+  close: "Close"

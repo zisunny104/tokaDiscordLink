@@ -266,6 +266,7 @@ public final class Main extends PluginBase implements Listener {
         String sub = args.length == 0 ? "info" : args[0].toLowerCase(Locale.ROOT);
         boolean admin = sender.hasPermission(PERMISSION_ADMIN) || !(sender instanceof Player);
         if (!admin && !sender.hasPermission(PERMISSION_USE)) { sender.sendMessage(this.messages.text("err.noPermissionStatus")); return true; }
+        if (args.length == 0 && sender instanceof Player player) { playerWindow(player); return true; }
         if (sub.equals("reload")) {
             if (admin) {
                 this.reload(sender);
@@ -372,6 +373,73 @@ public final class Main extends PluginBase implements Listener {
         if (player.hasPermission(PERMISSION_ADMIN)) return true;
         player.sendMessage(this.messages.text("err.noPermissionStatus"));
         return false;
+    }
+
+    private boolean playerAccess(Player player, boolean needsBinding) {
+        if (!player.hasPermission(PERMISSION_USE) && !player.hasPermission(PERMISSION_ADMIN)) {
+            player.sendMessage(messages.text("err.noPermissionStatus")); return false;
+        }
+        if (needsBinding && links == null) {
+            player.sendMessage(messages.text("err.bindingUnavailable", disabledReason)); return false;
+        }
+        return true;
+    }
+
+    private void playerWindow(Player player) {
+        if (!playerAccess(player, false)) return;
+        String linked = links == null ? null : links.discordUserOf(player.getUniqueId()).orElse(null);
+        var window = new cn.nukkit.form.window.FormWindowSimple(messages.text("playerMenu.title"), links == null
+                ? messages.text("err.bindingUnavailable", disabledReason)
+                : messages.text(linked == null ? "msg.info.notLinked" : "msg.info.linked", linked));
+        java.util.List<Runnable> actions = new java.util.ArrayList<>();
+        if (links != null && linked == null) {
+            window.addButton(Ui.button(messages.text("playerMenu.issue"), null)); actions.add(() -> {
+                if (playerAccess(player, true)) link(player, new String[]{"link"}, false);
+            });
+            window.addButton(Ui.button(messages.text("playerMenu.enter"), null)); actions.add(() -> codeWindow(player));
+        }
+        if (links != null && linked != null) {
+            window.addButton(Ui.button(messages.text("playerMenu.unlink"), null)); actions.add(() -> {
+                if (!playerAccess(player, true)) return;
+                var confirm = new cn.nukkit.form.window.FormWindowModal(messages.text("playerMenu.unlink"), messages.text("playerMenu.confirm", linked), messages.text("playerMenu.unlink"), messages.text("playerMenu.back"));
+                ui.show(player, confirm, r -> {
+                    if (!playerAccess(player, true)) return;
+                    if (r instanceof cn.nukkit.form.response.FormResponseModal m && m.getClickedButtonId() == 0) {
+                        // A confirmation for an old account must not unlink a newly changed binding.
+                        if (links.discordUserOf(player.getUniqueId()).filter(linked::equals).isPresent()) unlink(player, new String[]{"unlink"}, false);
+                    }
+                    playerWindow(player);
+                });
+            });
+        }
+        window.addButton(Ui.button(messages.text("playerMenu.guide"), null)); actions.add(() -> {
+            if (!playerAccess(player, false)) return;
+            var guide = new cn.nukkit.form.window.FormWindowSimple(messages.text("playerMenu.guide"), messages.text("playerMenu.instructions"));
+            guide.addButton(Ui.button(messages.text("playerMenu.back"), null));
+            ui.show(player, guide, r -> playerWindow(player));
+        });
+        if (player.hasPermission(PERMISSION_ADMIN)) {
+            window.addButton(Ui.button(messages.text("playerMenu.admin"), null)); actions.add(() -> statusWindow(player));
+        }
+        window.addButton(Ui.button(messages.text("playerMenu.close"), null)); actions.add(() -> {});
+        ui.show(player, window, r -> {
+            if (!playerAccess(player, false)) return;
+            if (r instanceof cn.nukkit.form.response.FormResponseSimple s && s.getClickedButtonId() >= 0 && s.getClickedButtonId() < actions.size()) actions.get(s.getClickedButtonId()).run();
+        });
+    }
+
+    private void codeWindow(Player player) {
+        if (!playerAccess(player, true)) return;
+        var window = new cn.nukkit.form.window.FormWindowCustom(messages.text("playerMenu.enter"));
+        window.addElement(new cn.nukkit.form.element.ElementInput(messages.text("playerMenu.code"), ""));
+        ui.show(player, window, r -> {
+            if (!playerAccess(player, true)) return;
+            if (r instanceof cn.nukkit.form.response.FormResponseCustom c) {
+                String code = c.getInputResponse(0);
+                if (code != null && !code.isBlank()) link(player, new String[]{"link", code.trim()}, false);
+                playerWindow(player);
+            }
+        });
     }
 
     private void statusWindow(Player admin) {

@@ -174,7 +174,7 @@ role:
 err:
   # ${0}=停用原因（見 status.reason.*）
   bindingUnavailable: "§c綁定功能目前不能使用：${0}"
-  noPermissionStatus: "§c沒有權限查看狀態。"
+  noPermissionStatus: "§c你沒有使用此功能的權限。"
   needOpLink: "§c替別人綁定需要 OP 權限。"
   needOpUnlink: "§c替別人解除綁定需要 OP 權限。"
   needOpInfo: "§c查看別人的綁定需要 OP 權限。"
@@ -298,3 +298,16 @@ registration:
   discord:
     description: "Discord 帳號綁定與狀態"
     usage: "/discord [link [代碼] | unlink | info | status | reload | plan | help]"
+
+playerMenu:
+  title: "Discord 帳號"
+  issue: "取得綁定碼（顯示於聊天）"
+  enter: "輸入綁定碼"
+  code: "Discord 提供的綁定碼"
+  unlink: "解除綁定"
+  confirm: "確定解除 Discord 帳號 ${0} 的綁定？"
+  guide: "綁定說明"
+  instructions: "取得遊戲端綁定碼後，在 Discord 使用 /link 輸入綁定碼；也可在 Discord 取得綁定碼，再回到此處輸入。綁定碼有時效，請勿交給他人。"
+  admin: "Discord 管理"
+  back: "返回"
+  close: "關閉"
