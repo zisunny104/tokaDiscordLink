@@ -30,7 +30,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 
 | 指令 | 用法 | 說明 | 權限 |
 | --- | --- | --- | --- |
-| `/discord status` | `/discord status` | 查看機器人連線、頻道、綁定與身分組對照狀態；玩家執行時開啟管理視窗（綁定、解除綁定、身分組對照） | `tokaDiscordLink.admin` |
+| `/discord admin` | `/discord admin` | 查看機器人連線、頻道、綁定與身分組對照狀態；玩家執行時開啟管理視窗（綁定、解除綁定、身分組對照） | `tokaDiscordLink.admin` |
 | `/discord reload` | `/discord reload` | 重讀設定與語言，機器人重新連線 | `tokaDiscordLink.admin` |
 | `/discord role` | `/discord role [list｜all｜set <權限組> <身分組ID>｜remove <權限組>｜sync]` | 見下方「身分組對照」 | `tokaDiscordLink.admin` |
 | `/discord link` | `/discord link <玩家> <Discord使用者ID>` | 替已進過伺服器的玩家綁定 | `tokaDiscordLink.admin` |
@@ -39,7 +39,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 
 `tokaDiscordLink.use` 預設所有人，可綁定自己的帳號；`tokaDiscordLink.admin` 預設 OP，可獨立開啟管理入口。主控台也可執行管理指令。視窗開啟與回應都會重新檢查管理權限。
 
-`/discord status` 只顯示目前可用的操作；尚未提供綁定或身分組功能時，不顯示對應操作。身分組對照每頁 8 筆，依群組名稱排序。
+`/discord admin` 只顯示目前可用的操作；尚未提供綁定或身分組功能時，不顯示對應操作。身分組對照每頁 8 筆，依群組名稱排序。
 
 初次設定：到 Discord Developer Portal 建立機器人並開啟 Message Content Intent，取得令牌，填入 `token` 與 `msg-channel-id` 後重新啟動。令牌等同密碼，請勿公開。暱稱同步需要機器人有「管理暱稱」權限，且角色高於對方；伺服器擁有者的暱稱無法更改。
 
@@ -81,7 +81,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 | `/discord role remove <權限組>` | 移除對照 |
 | `/discord role sync` | 立即把全部綁定玩家同步一次 |
 
-管理視窗從 `/discord status` 進入，「身分組對照」頁可新增、編輯、刪除對照並立即同步。
+管理視窗從 `/discord admin` 進入，「身分組對照」頁可新增、編輯、刪除對照並立即同步。
 
 ## 串接
 
@@ -151,3 +151,5 @@ Copyright © zisunny104 與貢獻者。
 `/discord menu` 開啟一般視窗，依原有功能權限提供操作。
 `/discord admin` 開啟管理視窗，需具備對應管理權限。
 後台使用文字指令；視窗需在遊戲內開啟。
+
+`/discord status` 保留原有狀態查詢，後台可使用；遊戲內的管理視窗提示使用 `/discord admin`。

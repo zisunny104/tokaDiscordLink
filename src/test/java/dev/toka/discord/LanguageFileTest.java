@@ -106,7 +106,7 @@ public class LanguageFileTest {
         Messages messages = new Messages(getClass().getClassLoader(), Paths.get("target", "no-lang-folder"), "zh-TW", line -> fail(line));
         String all = String.join("\n", messages.lines("help.discord")) + "\n" + String.join("\n", messages.lines("help.discordAdmin"));
         for (String part : List.of("/discord help", "/discord info", "/discord link", "/discord link <代碼>", "/discord unlink",
-                "/discord status", "/discord link <玩家> <Discord使用者ID>", "/discord unlink <玩家>", "/discord info <玩家>")) {
+                "/discord admin", "/discord link <玩家> <Discord使用者ID>", "/discord unlink <玩家>", "/discord info <玩家>")) {
             assertTrue(part, all.contains(part));
         }
     }

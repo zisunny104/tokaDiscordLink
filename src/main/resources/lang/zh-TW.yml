@@ -35,7 +35,7 @@ help:
     - "§7權限：§atokaDiscordLink.use §7綁定、解除與查看自己的帳號（預設所有人）"
   # 管理員（OP 或後台）另外看到的說明
   discordAdmin:
-    - "§e/discord status §7- §b查看機器人連線、頻道與綁定狀態"
+    - "§e/discord admin §7- §b查看機器人連線、頻道與綁定狀態"
     - "§e/discord link <玩家> <Discord使用者ID> §7- §b替玩家直接綁定（玩家需進過伺服器）"
     - "§e/discord unlink <玩家> §7- §b解除玩家的綁定"
     - "§e/discord info <玩家> §7- §b查看玩家綁定的 Discord 使用者 ID"
@@ -111,7 +111,7 @@ msg:
     nickname: "§b暱稱管理：§a${0}§b；身分組對照：§a${1} §b項${2}"
     permission: "§7權限串接：等待中（目前管理操作只認 OP；新的權限組確定後再接）"
 
-# ---------------------------------------------------------------- 管理視窗（/discord status）
+# ---------------------------------------------------------------- 管理視窗（/discord admin）
 ui:
   role:
     previous: "上一頁"

@@ -14,7 +14,7 @@ help:
     - "§e/discord unlink §7- §bRemove your link"
     - "§7Permission: §atokaDiscordLink.use §7link, unlink and view your own account (everyone by default)"
   discordAdmin:
-    - "§e/discord status §7- §bBot connection, channels and links"
+    - "§e/discord admin §7- §bBot connection, channels and links"
     - "§e/discord link <player> <Discord user id> §7- §bLink a player directly (the player must have joined)"
     - "§e/discord unlink <player> §7- §bRemove a player's link"
     - "§e/discord info <player> §7- §bShow the Discord user id linked to a player"

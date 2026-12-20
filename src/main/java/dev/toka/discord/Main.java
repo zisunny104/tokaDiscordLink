@@ -109,7 +109,7 @@ public final class Main extends PluginBase implements Listener {
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"help"})), CommandParameter.newType("page", true, CommandParamType.INT)},
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"reload"}))},
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"info"})), CommandParameter.newType("player", true, CommandParamType.TARGET)},
-                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"status"}))},
+
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"link"})), CommandParameter.newType("code", true, CommandParamType.STRING)},
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"link"})), CommandParameter.newType("player", CommandParamType.TARGET), CommandParameter.newType("discord_user_id", CommandParamType.STRING)},
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"unlink"})), CommandParameter.newType("player", true, CommandParamType.TARGET)},
