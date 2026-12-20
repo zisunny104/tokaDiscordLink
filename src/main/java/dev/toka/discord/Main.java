@@ -105,6 +105,7 @@ public final class Main extends PluginBase implements Listener {
         messages = new Messages(this.getClass().getClassLoader(), this.getDataFolder().toPath(), this.getConfig().getString("language", "zh-TW"), line -> this.getLogger().warning(line));
         registerCommand("discord", "tokaDiscordLink.use;tokaDiscordLink.admin", messages.text("registration.discord.description"), messages.text("registration.discord.usage"));
         suggest("discord",
+                new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"menu", "admin"}))},
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"help"})), CommandParameter.newType("page", true, CommandParamType.INT)},
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"reload"}))},
                 new CommandParameter[]{CommandParameter.newEnum("action", unique(new String[]{"info"})), CommandParameter.newType("player", true, CommandParamType.TARGET)},
@@ -262,11 +263,29 @@ public final class Main extends PluginBase implements Listener {
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        if (args.length == 0) {
+            sender.sendMessage(messages.text("entry.description"));
+            if (sender instanceof cn.nukkit.Player && (sender.hasPermission(PERMISSION_USE))) sender.sendMessage(messages.text("entry.menu"));
+            sender.sendMessage(messages.text("entry.help"));
+            if (sender instanceof cn.nukkit.Player && (sender.hasPermission(PERMISSION_ADMIN))) sender.sendMessage(messages.text("entry.admin"));
+            return true;
+        }
         if(planControl!=null&&planControl.command(sender,args,PERMISSION_ADMIN))return true;
         String sub = args.length == 0 ? "info" : args[0].toLowerCase(Locale.ROOT);
         boolean admin = sender.hasPermission(PERMISSION_ADMIN) || !(sender instanceof Player);
         if (!admin && !sender.hasPermission(PERMISSION_USE)) { sender.sendMessage(this.messages.text("err.noPermissionStatus")); return true; }
-        if (args.length == 0 && sender instanceof Player player) { playerWindow(player); return true; }
+        if (sub.equals("menu")) {
+            if(args.length!=1){sender.sendMessage(messages.text("entry.help"));return true;}
+            if(!sender.hasPermission(PERMISSION_USE)){sender.sendMessage(messages.text("err.noPermissionStatus"));return true;}
+            if(sender instanceof Player player)playerWindow(player);else sender.sendMessage(messages.text("entry.playerOnly"));
+            return true;
+        }
+        if (sub.equals("admin")) {
+            if(args.length!=1){sender.sendMessage(messages.text("entry.help"));return true;}
+            if(!sender.hasPermission(PERMISSION_ADMIN)){sender.sendMessage(messages.text("err.noPermissionStatus"));return true;}
+            if(sender instanceof Player player)statusWindow(player);else sender.sendMessage(messages.text("entry.playerOnly"));
+            return true;
+        }
         if (sub.equals("reload")) {
             if (admin) {
                 this.reload(sender);

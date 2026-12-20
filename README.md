@@ -17,7 +17,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 
 | 指令 | 說明 |
 | --- | --- |
-| `/discord` | 開啟帳號選單：查看狀態、取得或輸入綁定碼、確認解除綁定 |
+| `/discord menu` | 開啟帳號選單：查看狀態、取得或輸入綁定碼、確認解除綁定 |
 | `/discord info` | 在聊天中查看自己的綁定 |
 | `/discord link` | 產生綁定代碼，到 Discord 輸入 `/link code:代碼` 完成綁定 |
 | `/discord link <代碼>` | 例：`/discord link 123456`，代碼由 Discord 的 `/link` 取得 |
@@ -143,3 +143,11 @@ Java 版本見 `pom.xml`。建置：`build.ps1`。
 Copyright © zisunny104 與貢獻者。
 
 [授權沿革與致謝](ACKNOWLEDGMENTS.md)
+
+
+## 指令入口
+
+`/discord` 顯示插件簡介與可用入口，`/discord help` 查看完整指令說明。
+`/discord menu` 開啟一般視窗，依原有功能權限提供操作。
+`/discord admin` 開啟管理視窗，需具備對應管理權限。
+後台使用文字指令；視窗需在遊戲內開啟。

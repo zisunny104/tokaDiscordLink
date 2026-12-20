@@ -1,6 +1,6 @@
 name: tokaDiscordLink
 main: dev.toka.discord.Main
-version: "0.3.29"
+version: "0.3.30"
 api: ["1.0.0"]
 author: zisunny104
 description: Discord 機器人、帳號綁定、訊息串接與身分組同步

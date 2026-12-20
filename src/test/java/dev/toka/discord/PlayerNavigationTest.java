@@ -20,7 +20,8 @@ public class PlayerNavigationTest {
         when(player.getUniqueId()).thenReturn(UUID.randomUUID()); when(player.hasPermission(Main.PERMISSION_USE)).thenReturn(true);
         when(links.discordUserOf(any())).thenReturn(Optional.empty());
         List<FormWindow> forms = new ArrayList<>(); when(player.showFormWindow(any())).thenAnswer(c -> { forms.add(c.getArgument(0)); return forms.size(); });
-        plugin.onCommand(player, null, "discord", new String[0]);
+        plugin.onCommand(player, null, "discord", new String[0]); assertTrue(forms.isEmpty());
+        plugin.onCommand(player, null, "discord", new String[]{"menu"});
         var menu = (FormWindowSimple) forms.getLast(); assertEquals(4, menu.getButtons().size());
         menu.setResponse("1"); ui.responded(new PlayerFormRespondedEvent(player, 1, menu));
         assertTrue(forms.getLast() instanceof FormWindowCustom);
@@ -34,7 +35,7 @@ public class PlayerNavigationTest {
         set(plugin, "messages", new Messages(getClass().getClassLoader(), Files.createTempDirectory("discord-disabled"), "zh-TW", ignored -> {})); set(plugin, "ui", ui);
         when(player.getUniqueId()).thenReturn(UUID.randomUUID()); when(player.hasPermission(Main.PERMISSION_USE)).thenReturn(true);
         var captor = org.mockito.ArgumentCaptor.forClass(FormWindow.class);
-        plugin.onCommand(player, null, "discord", new String[0]); verify(player).showFormWindow(captor.capture());
+        plugin.onCommand(player, null, "discord", new String[]{"menu"}); verify(player).showFormWindow(captor.capture());
         assertEquals(2, ((FormWindowSimple) captor.getValue()).getButtons().size());
     }
 }

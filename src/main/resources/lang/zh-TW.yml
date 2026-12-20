@@ -311,3 +311,11 @@ playerMenu:
   admin: "Discord 管理"
   back: "返回"
   close: "關閉"
+
+
+entry:
+  description: 'Discord 連線、帳號綁定、暱稱同步與頻道訊息串接。'
+  help: '/discord help 查看指令說明'
+  playerOnly: '只能在遊戲內使用。'
+  menu: '/discord menu 開啟一般視窗'
+  admin: '/discord admin 開啟管理視窗'

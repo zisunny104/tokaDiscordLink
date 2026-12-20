@@ -212,3 +212,11 @@ playerMenu:
   admin: "Discord administration"
   back: "Back"
   close: "Close"
+
+
+entry:
+  description: 'Discord connection, account linking, nickname synchronization and channel messages.'
+  help: '/discord help View commands'
+  playerOnly: 'This command is only available in game.'
+  menu: '/discord menu Open player menu'
+  admin: '/discord admin Open administration'
