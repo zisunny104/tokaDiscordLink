@@ -107,7 +107,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 
 ### Plan 整合
 
-只提供 `bound`（是否已綁定 Discord），不含 Discord ID、名稱、群組、令牌或代碼。機器人未啟動時仍可顯示已保存的綁定。
+只提供 `bound`（是否已綁定 Discord；伺服器頁另有已綁定人數），不含 Discord ID、名稱、群組、令牌或代碼。機器人未啟動時仍可顯示已保存的綁定。
 
 模式 `plan.mode`：`auto`（預設，偵測到可用的 Plan 即啟用）、`enable`（未就緒時提示）、`disable`（不提供資料）。欄位 `plan.fields`：`all`（預設）、`none` 或指定欄位。
 

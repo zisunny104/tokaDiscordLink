@@ -49,6 +49,7 @@ public final class LinkService implements IdentityResolver, AutoCloseable {
     public void onChange(java.util.function.BiConsumer<UUID, Boolean> listener) { this.changed = listener; }
 
     public boolean hasBinding(UUID player) { return boundPlayers.contains(player); }
+    public int bindingCount() { return boundPlayers.size(); }
     private final Map<String, UUID> playerOfDiscord = new HashMap<>();
     /** The last name a linked player was seen with. Display only, never used to find a link. */
     private final Map<UUID, String> lastNames = new HashMap<>();

@@ -829,7 +829,7 @@ public final class Main extends PluginBase implements Listener {
     private void refreshPlan(){closePlan();
         if(planControl==null)planControl=new dev.toka.discord.plan.PlanControl(this,this::refreshPlan,()->java.util.Set.of("bound"),(key,args)->messages.text(key,args),"discord");var plugin=getServer().getPluginManager().getPlugin("Plan");
         if(links==null||!planControl.shouldRegister()||!planControl.options().has("bound"))return;
-        try{var extension=new dev.toka.discord.plan.PlanExtension(links::hasBinding,key->messages.text(key));
+        try{var extension=new dev.toka.discord.plan.PlanExtension(links::hasBinding,links::bindingCount,key->messages.text(key));
             if(extension.register()){plan=extension;planControl.registered(true);getLogger().info(messages.text("plan.ready"));}else getLogger().warning(messages.text("plan.unsupported"));
         }catch(RuntimeException|LinkageError e){getLogger().warning(messages.text("plan.unavailable",e.getClass().getSimpleName()));}}
     @EventHandler public void planEnable(cn.nukkit.event.plugin.PluginEnableEvent e){if("Plan".equals(e.getPlugin().getName()))refreshPlan();}

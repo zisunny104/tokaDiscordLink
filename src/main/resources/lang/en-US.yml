@@ -185,6 +185,7 @@ discord:
   saveFailed: "Saving the link failed; not linked."
   unknownCommand: "`%name` unknown command: %msg"
 plan:
+  boundCount: 'Linked players'
   missing: '§ePlan was requested but is not ready; §a/${0} plan mode auto§e detects it automatically'
   detected: '§bPlan detected, mode §a${0}§b; §a/${1} plan status§b shows the settings'
   configureFailed: '§ePlan setup not completed: §a${0}'

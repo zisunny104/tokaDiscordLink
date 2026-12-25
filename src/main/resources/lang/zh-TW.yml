@@ -284,6 +284,7 @@ discord:
   unknownCommand: "`%name`不明的指令:%msg"
 
 plan:
+  boundCount: '已綁定人數'
   missing: '§e已要求啟用 Plan，但 Plan 尚未就緒；§a/${0} plan mode auto§e 可改為自動偵測'
   detected: '§b已偵測到 Plan，模式 §a${0}§b；§a/${1} plan status§b 可查看設定'
   configureFailed: '§ePlan 設定未完成：§a${0}'
