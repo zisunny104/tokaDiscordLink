@@ -61,7 +61,7 @@ public final class BotCommands implements Listener {
         reply(name, text("bot.list", server.getOnlinePlayers().size(), server.getMaxPlayers(), online));
     }
 
-    /** c <player> <command>: the command is carried out as that online player. */
+    /** c &lt;player&gt; &lt;command&gt;: the command is carried out as that online player. */
     private void runAs(String name, String[] args) {
         if (args.length < 3) { reply(name, text("bot.usage.c")); return; }
         Player target = plugin.getServer().getPlayer(args[1]);
