@@ -28,7 +28,7 @@ help:
   discord:
     - "§6=== §f§l/discord 說明§r §6==="
     - "§e/discord help §7- §b顯示這份說明"
-    - "§e/discord info §7- §b查看自己的綁定（等同 /discord）"
+    - "§e/discord info §7- §b查看自己的綁定"
     - "§e/discord link §7- §b產生綁定代碼，到 Discord 輸入 /link code:代碼 完成綁定"
     - "§e/discord link <代碼> §7- §b輸入 Discord 的 /link 給您的代碼完成綁定"
     - "§e/discord unlink §7- §b解除自己的綁定"
@@ -109,7 +109,7 @@ msg:
     linked: "§b已綁定帳號：§a${0} §b個"
     # ${0}=暱稱管理模式代碼（off／set／enforce，設定值不翻譯） ${1}=身分組對照項數 ${2}=空的時候的補充（status.rolesEmpty）或空字串
     nickname: "§b暱稱管理：§a${0}§b；身分組對照：§a${1} §b項${2}"
-    permission: "§7權限串接：等待中（目前管理操作只認 OP；新的權限組確定後再接）"
+    permission: "§7權限：遊戲內管理需 tokaDiscordLink.admin；Discord 端管理操作認 OP 或 toka.identity.admin"
 
 # ---------------------------------------------------------------- 管理視窗（/discord admin）
 ui:

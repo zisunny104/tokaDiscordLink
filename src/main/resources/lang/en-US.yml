@@ -8,7 +8,7 @@ help:
   discord:
     - "§6=== §f§l/discord help§r §6==="
     - "§e/discord help §7- §bShow this help"
-    - "§e/discord info §7- §bShow your link (same as /discord)"
+    - "§e/discord info §7- §bShow your link"
     - "§e/discord link §7- §bGet a code, then type /link code:CODE in Discord"
     - "§e/discord link <code> §7- §bEnter the code that /link in Discord gave you"
     - "§e/discord unlink §7- §bRemove your link"
@@ -66,7 +66,7 @@ msg:
     cmdChannel: "§bCommand result channel: §a${0}"
     linked: "§bLinked accounts: §a${0}"
     nickname: "§bNickname management: §a${0}§b; role mappings: §a${1}${2}"
-    permission: "§7Permission link: pending (management currently checks OP only; to be connected once the new groups are decided)"
+    permission: "§7Permissions: in-game management needs tokaDiscordLink.admin; management from Discord accepts OP or toka.identity.admin"
 ui:
   role:
     previous: "Previous page"
