@@ -26,13 +26,22 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 
 在 Discord 也可以反過來：輸入 `/link` 取得代碼，再到遊戲輸入 `/discord link <代碼>`；`/unlink` 解除綁定。
 
+已綁定的使用者也能在聊天頻道輸入文字指令（前綴見 `discord-command-prefix`）：
+
+| 頻道指令 | 說明 | 可使用的人 |
+| --- | --- | --- |
+| `/list` | 線上玩家 | 已綁定的使用者 |
+| `/c <玩家> <指令>` | 以該線上玩家的身分執行指令 | 綁定的玩家是 OP 或擁有 `toka.identity.admin` |
+| `/ser clean`、`/ser kill <玩家>`、`/ser test` | 清理掉落物、擊殺玩家、測試回應 | 同上 |
+
 ## 管理指令
 
 | 指令 | 用法 | 說明 | 權限 |
 | --- | --- | --- | --- |
 | `/discord admin` | `/discord admin` | 查看機器人連線、頻道、綁定與身分組對照狀態；玩家執行時開啟管理視窗（綁定、解除綁定、身分組對照） | `tokaDiscordLink.admin` |
 | `/discord reload` | `/discord reload` | 重讀設定與語言，機器人重新連線 | `tokaDiscordLink.admin` |
-| `/discord role` | `/discord role [list｜all｜set <權限組> <身分組ID>｜remove <權限組>｜sync]` | 見下方「身分組對照」 | `tokaDiscordLink.admin` |
+| `/discord status` | `/discord status` | 以文字查看狀態，後台可用 | `tokaDiscordLink.admin` |
+| `/discord role` | `/discord role [list｜all｜check｜set <權限組> <身分組ID>｜remove <權限組>｜sync]` | 見下方「身分組對照」 | `tokaDiscordLink.admin` |
 | `/discord link` | `/discord link <玩家> <Discord使用者ID>` | 替已進過伺服器的玩家綁定 | `tokaDiscordLink.admin` |
 | `/discord unlink` | `/discord unlink <玩家>` | 解除玩家的綁定 | `tokaDiscordLink.admin` |
 | `/discord info` | `/discord info <玩家>` | 查看玩家綁定的 Discord 使用者 ID | `tokaDiscordLink.admin` |
@@ -49,6 +58,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 
 | key | 預設 | 說明 |
 | --- | --- | --- |
+| `language` | `zh-TW` | 訊息語言，另有 `en-US` |
 | `token` | 空白 | 機器人令牌，留空代表停用串聯 |
 | `msg-channel-id` | 空白 | 聊天頻道 ID，訊息與指令都在此，留空代表停用 |
 | `cmd-channel-id` | 空白 | 指令結果頻道 ID，留空不使用 |
@@ -56,20 +66,27 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 | `discord-command-prefix` | `/` | 以此開頭的訊息視為指令，留空則不使用 Discord 指令 |
 | `unknown-command-msg` | 見檔案 | 無人處理指令時的回覆（`%name` 發話者、`%msg` 指令） |
 | `bot-start-msg`、`bot-stop-msg` | 連接成功／斷開連接 | 開關服提示，留空則不送 |
+| `bot-start-color`、`bot-stop-color` | `#00EB00`、`#FFA500` | 開關服提示的顏色，`#RRGGBB` |
+| `storage.backend` | `sqlite` | 綁定資料的儲存方式：`sqlite`、`json`、`yaml`；更換時不會搬移既有資料 |
 | `link.code-ttl-seconds` | `600` | 綁定代碼有效秒數 |
 | `link.max-attempts`、`link.lockout-seconds` | `5`、`600` | 錯誤次數上限與鎖定秒數 |
 | `nickname.mode` | `set` | `off` 不管暱稱；`set` 綁定時與定期同步；`enforce` 另在對方改回時立刻改回來 |
 | `nickname.format` | `{name}` | 暱稱格式，`{name}` 為遊戲名稱，最長 32 字元 |
 | `roles` | 空 | 權限群組對應 Discord 身分組 ID；空的時候不更動任何身分組 |
+| `role-mode` | `sync` | `sync` 依權限組增減；`add` 只加不減；`check` 不更動，只供 `/discord role check` 查看差異 |
+| `linked-group.enabled`、`linked-group.name` | `true`、`linked` | 已綁定玩家自動加入的 LuckPerms 權限組，解除綁定時移除 |
 | `sync-interval-seconds` | `300` | 暱稱同步間隔，至少 60 |
 | `sync-interval-idle-seconds` | `1800` | 沒有可同步內容時的間隔，不小於上一項 |
+| `plan.mode`、`plan.fields` | `auto`、`all` | 見下方「Plan 整合」 |
 
 ## 身分組對照
 
 `config.yml` 的 `roles:` 列出「遊戲權限群組 -> Discord 身分組 ID」，例如 `admin: "123456789012345678"`。規則：
 
 - **單向**：只從遊戲同步到 Discord，只會增減 `roles` 列出的身分組，其他身分組不動。
-- 玩家擁有 `group.<群組>` 權限時加上身分組，沒有時移除；線上的玩家直接看權限，離線的玩家透過 LuckPerms 讀取權限組（讀不到時不更動）。綁定時、定期同步與 `/discord role sync` 都會對齊所有綁定帳號，`/discord role sync` 與 `/discord role check` 結束時會回報加了、移除了幾個身分組、有幾個差異。
+- 玩家擁有 `group.<群組>` 權限時加上身分組，沒有時移除；線上的玩家直接看權限，離線的玩家透過 LuckPerms 讀取權限組（讀不到時不更動）。`role-mode` 設為 `add` 或 `check` 時不會移除。
+- 名稱含句點的項目視為權限節點，例如 `toka.identity.sponsor`，只認 LuckPerms 明確給予的節點，不受管理員的萬用權限影響。
+- 綁定時、定期同步與 `/discord role sync` 都會對齊所有綁定帳號，結束時回報增減的數量；`/discord role check` 只比對並回報差異，不更動。
 - `roles` 是空的就不更動任何身分組；機器人需要「管理身分組」權限，且角色要高於被管理的身分組。
 - 找不到身分組、機器人角色太低或增減失敗時，結果寫進後台記錄（同一個問題在下次重新載入前只提示一次）；加上與移除身分組也會記錄。
 
@@ -79,6 +96,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 | `/discord role all` | 列出 Discord 伺服器的身分組與 ID（身分組 ID 為 15 到 25 位數字） |
 | `/discord role set <權限組> <身分組ID>` | 新增或修改對照，寫回 `config.yml` 並保留註解 |
 | `/discord role remove <權限組>` | 移除對照 |
+| `/discord role check` | 只檢查不更動，列出不一致的人 |
 | `/discord role sync` | 立即把全部綁定玩家同步一次 |
 
 管理視窗從 `/discord admin` 進入，「身分組對照」頁可新增、編輯、刪除對照並立即同步。
@@ -96,7 +114,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 | `importLink` | 玩家 UUID、Discord 使用者 ID | 匯入舊綁定；遇到衝突不覆蓋，回傳 `ImportResult` |
 | `setIdentityResolver` | `IdentityResolver` | 提供 Discord 帳號與玩家的對照 |
 | `registerInboundHandler`／`unregisterInboundHandler` | 擁有者名稱、`Consumer<String[]>` | 註冊或移除一般聊天訊息 callback；資料依序為已綁定玩家 UUID（未綁定為空字串）、訊息、訊息 ID |
-| `BotMessageEvent` | `getMsg()`、`getSenderId()`、`getSenderName()`、`getLinkedPlayer()` | 聊天頻道的一般訊息，可取消 |
+| `BotMessageEvent` | `getMsg()`、`getMessageId()`、`getSenderId()`、`getSenderName()`、`getLinkedPlayer()` | 聊天頻道的一般訊息，可取消 |
 | `BotCommandEvent` | `getCommand()`、`getSenderId()`、`getSenderName()`、`getLinkedPlayer()` | 帶前綴的指令；處理後呼叫 `setHandled(true)`，否則回覆未知指令 |
 
 ## 疑難排解
@@ -127,6 +145,7 @@ Discord 機器人連線、帳號綁定與暱稱同步，串接頻道訊息與指
 
 | 項目 | 用途 |
 | --- | --- |
+| LuckPerms | 離線玩家的權限組、已綁定玩家的權限組、頻道指令的管理者判斷 |
 | tokaAnchor | 在 Discord 執行管理指令 |
 | Plan | 統計展示 |
 
@@ -151,5 +170,3 @@ Copyright © zisunny104 與貢獻者。
 `/discord menu` 開啟一般視窗，依原有功能權限提供操作。
 `/discord admin` 開啟管理視窗，需具備對應管理權限。
 後台使用文字指令；視窗需在遊戲內開啟。
-
-`/discord status` 保留原有狀態查詢，後台可使用；遊戲內的管理視窗提示使用 `/discord admin`。

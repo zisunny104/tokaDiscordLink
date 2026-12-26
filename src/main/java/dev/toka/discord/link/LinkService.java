@@ -41,8 +41,8 @@ public final class LinkService implements IdentityResolver, AutoCloseable {
     private final PendingCodes codes;
 
     private final Map<UUID, String> discordOfPlayer = new HashMap<>();
-    private volatile java.util.Set<UUID> boundPlayers = java.util.Set.of();
     /** Lock-free immutable binding-presence view; contains no Discord identifiers. */
+    private volatile java.util.Set<UUID> boundPlayers = java.util.Set.of();
     private volatile java.util.function.BiConsumer<UUID, Boolean> changed = (player, linked) -> { };
 
     /** Told after a link is made (true) or removed (false). */

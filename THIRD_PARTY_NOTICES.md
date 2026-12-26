@@ -15,6 +15,7 @@
 | [Protocol Buffers](https://github.com/protocolbuffers/protobuf) | BSD 3-Clause |
 | [Gson](https://github.com/google/gson) | Apache License 2.0 |
 | [SnakeYAML](https://bitbucket.org/snakeyaml/snakeyaml) | Apache License 2.0 |
+| [SQLite JDBC](https://github.com/xerial/sqlite-jdbc) | Apache License 2.0 |
 | [SLF4J API](https://www.slf4j.org/) | MIT |
 | [JetBrains Annotations](https://github.com/JetBrains/java-annotations) | Apache License 2.0 |
 | [Error Prone Annotations](https://github.com/google/error-prone) | Apache License 2.0 |

@@ -34,7 +34,6 @@ public final class Main extends PluginBase implements Listener {
     public static final String PERMISSION_ADMIN = "tokaDiscordLink.admin";
 
     private LinkService links;
-    private static volatile Main instance;
     private MemberSync sync;
     private DiscordService service;
     private String disabledReason;
@@ -100,7 +99,6 @@ public final class Main extends PluginBase implements Listener {
         this.sync = null;
         this.planControl = null;
         this.ui = new Ui();
-        instance = this;
         this.saveDefaultConfig();
         messages = new Messages(this.getClass().getClassLoader(), this.getDataFolder().toPath(), this.getConfig().getString("language", "zh-TW"), line -> this.getLogger().warning(line));
         registerCommand("discord", "tokaDiscordLink.use;tokaDiscordLink.admin", messages.text("registration.discord.description"), messages.text("registration.discord.usage"));
@@ -212,7 +210,6 @@ public final class Main extends PluginBase implements Listener {
 
     /** Stops everything that onEnable started; a reload does it without the goodbye message in the Discord channel. */
     private void shutdown(boolean farewell) {
-        if (instance == this) instance = null;
         closePlan();
         if (this.service != null) {
             DiscordLink.unregister(this.service);
@@ -271,7 +268,7 @@ public final class Main extends PluginBase implements Listener {
             return true;
         }
         if(planControl!=null&&planControl.command(sender,args,PERMISSION_ADMIN))return true;
-        String sub = args.length == 0 ? "info" : args[0].toLowerCase(Locale.ROOT);
+        String sub = args[0].toLowerCase(Locale.ROOT);
         boolean admin = sender.hasPermission(PERMISSION_ADMIN) || !(sender instanceof Player);
         if (!admin && !sender.hasPermission(PERMISSION_USE)) { sender.sendMessage(this.messages.text("err.noPermissionStatus")); return true; }
         if (sub.equals("menu")) {
@@ -387,7 +384,6 @@ public final class Main extends PluginBase implements Listener {
         return lines;
     }
 
-    /** The status as a window; the buttons run the same link and unlink code as the commands. */
     private boolean requireAdmin(Player player) {
         if (player.hasPermission(PERMISSION_ADMIN)) return true;
         player.sendMessage(this.messages.text("err.noPermissionStatus"));
@@ -461,6 +457,7 @@ public final class Main extends PluginBase implements Listener {
         });
     }
 
+    /** The status as a window; the buttons run the same link and unlink code as the commands. */
     private void statusWindow(Player admin) {
         if (!requireAdmin(admin)) return;
         var window = new cn.nukkit.form.window.FormWindowSimple(this.messages.text("ui.status.title"), String.join("\n", this.statusLines()));

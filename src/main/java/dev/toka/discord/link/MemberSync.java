@@ -23,8 +23,8 @@ import java.util.function.Function;
  * <p>
  * The nickname is taken over as soon as the accounts are linked ({@code nickname.mode: set}); with
  * {@code enforce} it is also put back when the member changes it. The roles only flow from the game to Discord,
- * and only the roles that are listed in {@code roles} are touched. The role mapping waits for the new permission
- * groups: while it is empty nothing is changed.
+ * and only the roles that are listed in {@code roles} are touched; {@code role-mode} says whether they are also taken
+ * away or only compared. While the mapping is empty nothing is changed.
  */
 public final class MemberSync {
 
